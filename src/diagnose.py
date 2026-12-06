@@ -58,7 +58,9 @@ def build_query(fingerprint: Dict[str, Any]) -> str:
 
 
 def _get_groq_api_key() -> Optional[str]:
-    """Retrieve Groq API key from environment variable or Streamlit Cloud secrets."""
+    """Retrieve Groq API key from .env (hot-reloaded), environment variable, or Streamlit secrets."""
+    if ENV_PATH.exists():
+        load_dotenv(dotenv_path=ENV_PATH, override=True)
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         try:
@@ -81,9 +83,9 @@ def _call_groq_llm(system_prompt: str, user_prompt: str) -> Optional[str]:
         client = Groq(api_key=api_key)
         
         models_to_try = [
+            "llama-3.3-70b-versatile",
+            "llama-3.1-8b-instant",
             "openai/gpt-oss-120b",
-            "openai/gpt-oss-20b",
-            "qwen/qwen3.8-27b"
         ]
         for model in models_to_try:
             try:
@@ -154,15 +156,12 @@ def diagnose(
     ])
 
     system_prompt = (
-        "You are an expert metallurgical quality diagnostic system for hot-rolled steel manufacturing.\n"
-        "STRICT CONSTRAINTS & DIAGNOSTIC POLICY:\n"
-        "1. Answer ONLY using the facts provided in the passages below.\n"
-        "2. Do NOT declare a definitive root cause from visual appearance alone. Output a PROBABLE-ORIGIN HYPOTHESIS using cautious language ('consistent with', 'probable origin', 'requires validation').\n"
-        "3. Provide a concrete RECOMMENDED INVESTIGATION action (e.g. check descaling pressure, inspect roll barrel, check side guides, slab scarfing logs).\n"
-        "4. You MUST cite which passage ID you used as the primary basis (e.g. 'SCR-01', 'RIS-07', 'CRZ-02').\n"
-        "5. Return your answer strictly as a JSON object with keys:\n"
-        "   \"probable_origin_hypothesis\": (1-3 sentences stating the probable mechanism consistent with visual features),\n"
-        "   \"recommended_investigation\": (concrete plant/lab investigation action to validate root cause),\n"
+        "You are an expert metallurgy and materials science assistant for a laboratory defect analysis system.\n"
+        "Use the provided knowledge base passages as supporting context along with standard metallurgical knowledge.\n"
+        "Cite the most relevant retrieved passage ID (e.g. 'SCR-01', 'RIS-07', 'CRZ-02') in \"cited_passage_id\".\n"
+        "Return your response strictly as a JSON object with keys:\n"
+        "   \"probable_origin_hypothesis\": (1-3 clear sentences explaining the probable metallurgical origin),\n"
+        "   \"recommended_investigation\": (practical laboratory or inspection checks to verify the mechanism),\n"
         "   \"cited_passage_id\": (the exact passage ID string cited),\n"
         "   \"alternative_hypotheses\": (secondary plausible mechanism if applicable, or 'None')\n"
     )

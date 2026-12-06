@@ -1,0 +1,39 @@
+[
+  {
+    "id": "CONF-0001",
+    "timestamp": "2026-12-06T23:34:19.541638",
+    "type": "confirmation",
+    "defect_class": "patches",
+    "cited_passage_id": "PAT-01",
+    "confidence": 0.7935,
+    "fingerprint": {
+      "class": "patches",
+      "bbox": [
+        113.28,
+        53.48,
+        170.85,
+        187.2
+      ],
+      "confidence": 0.9026,
+      "calibrated_confidence": 0.7168,
+      "width": 57.57,
+      "height": 133.72,
+      "aspect_ratio": 2.32,
+      "morphology": "compact",
+      "centroid": [
+        142.06,
+        120.34
+      ],
+      "normalized_centroid": [
+        0.71,
+        0.602
+      ],
+      "location": "center",
+      "affected_area_pct": 19.25,
+      "severity": "High",
+      "severity_score": 0.873,
+      "pattern": "repetitive"
+    },
+    "probable_origin": "Visual features are consistent with mechanism described in passage [PAT-01]: A patch is a visually distinct area of surface appearance. In steel-strip literature, patch-like defects can be associated with oxide/contamination, incomplete cleaning or pickling/annealing-related surface conditions. The visual class is not a unique physical mechanism."
+  }
+]

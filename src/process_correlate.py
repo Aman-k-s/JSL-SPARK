@@ -1,10 +1,10 @@
 """
 Module: src/process_correlate.py
-Description: Correlates hot strip mill process telemetry (roll speed, reheat temp, descaling pressure,
-             chemistry) with defect fingerprints to illuminate plant-level root causes.
-             NOTE: Simulated example — not real production data.
+Description: Correlates university/college metallurgy laboratory rolling and heat-treatment parameters
+             with defect fingerprints for academic evaluation and root-cause study.
+             NOTE: Simulated laboratory example — not real production data.
 Inputs: defect_class (str), optional batch_id (str)
-Outputs: dict with process parameters, metallurgical correlation mechanism, and risk alerts
+Outputs: dict with laboratory parameters, metallurgical correlation mechanism, and deviation flags
 # OWNER: Mill Process Metallurgy Node
 """
 
@@ -15,22 +15,17 @@ from typing import Dict, Any, List, Optional
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SYNTHETIC_DATA_PATH = PROJECT_ROOT / "src" / "kb" / "synthetic_process_data.json"
 
-_CACHED_BATCHES = None
-
 
 def load_process_batches() -> List[Dict[str, Any]]:
-    """Load synthetic process telemetry batches from JSON."""
-    global _CACHED_BATCHES
-    if _CACHED_BATCHES is None:
-        if not SYNTHETIC_DATA_PATH.exists():
-            return []
-        with open(SYNTHETIC_DATA_PATH, "r", encoding="utf-8") as f:
-            _CACHED_BATCHES = json.load(f)
-    return _CACHED_BATCHES
+    """Load simulated laboratory parameter runs from JSON."""
+    if not SYNTHETIC_DATA_PATH.exists():
+        return []
+    with open(SYNTHETIC_DATA_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def get_batch_by_id(batch_id: str) -> Optional[Dict[str, Any]]:
-    """Retrieve process data for a specific coil batch ID."""
+    """Retrieve laboratory run data for a specific coupon/sample ID."""
     batches = load_process_batches()
     for b in batches:
         if b["batch_id"].lower() == batch_id.lower():
@@ -40,21 +35,7 @@ def get_batch_by_id(batch_id: str) -> Optional[Dict[str, Any]]:
 
 def correlate_process_parameters(defect_class: str, batch_id: Optional[str] = None) -> Dict[str, Any]:
     """
-    Correlate defect classification with hot rolling process telemetry.
-
-    Args:
-        defect_class: The classified defect name (e.g. 'scratches', 'rolled-in_scale').
-        batch_id: Optional specific batch ID. If None, retrieves matching prototypical batch.
-
-    Returns:
-        Dict:
-            - is_simulated: True (labeled clearly as simulated)
-            - label: "Simulated example — not real production data"
-            - batch_id: str
-            - steel_grade: str
-            - key_telemetry: dict of process values
-            - correlation_mechanism: explanation grounded in metallurgical kinetics
-            - anomalous_parameters: list of flagged out-of-spec parameters
+    Correlate defect classification with simulated college metallurgy laboratory parameters.
     """
     batches = load_process_batches()
     matched_batch = None
@@ -63,62 +44,58 @@ def correlate_process_parameters(defect_class: str, batch_id: Optional[str] = No
         matched_batch = get_batch_by_id(batch_id)
 
     if not matched_batch:
-        # Find prototypical batch correlating to this defect class
         for b in batches:
             if b.get("correlated_defect_risk") == defect_class:
                 matched_batch = b
                 break
 
     if not matched_batch:
-        # Generic fallback
         matched_batch = batches[0] if batches else {}
 
-    # Identify out-of-spec parameters
     anomalies = []
     furnace_temp = matched_batch.get("furnace_exit_temp_c", 1200)
-    descaling_pres = matched_batch.get("descaling_pressure_bar", 200)
-    roll_speed = matched_batch.get("roll_speed_mpm", 800)
-    tonnage = matched_batch.get("roll_campaign_tonnage", 500)
+    descaling_pres = matched_batch.get("descaling_pressure_bar", 190)
+    roll_speed = matched_batch.get("roll_speed_mpm", 20)
+    cycles = matched_batch.get("roll_campaign_tonnage", 150)
     chem = matched_batch.get("chemistry_wt_pct", {})
 
     if furnace_temp > 1250:
-        anomalies.append(f"Excessive furnace exit temp ({furnace_temp}°C > 1250°C)")
+        anomalies.append(f"Elevated muffle furnace soak temp ({furnace_temp}°C > 1250°C lab guideline)")
     if descaling_pres < 160:
-        anomalies.append(f"Low descaling header pressure ({descaling_pres} bar < 180 bar nominal)")
-    if roll_speed > 1000:
-        anomalies.append(f"High strip transit speed ({roll_speed} mpm > 1000 mpm)")
-    if tonnage > 1600:
-        anomalies.append(f"Extended roll campaign ({tonnage} tons > 1500 t schedule)")
+        anomalies.append(f"Low descaling spray pressure ({descaling_pres} bar < 180 bar baseline)")
+    if roll_speed > 28:
+        anomalies.append(f"High lab mill pass speed ({roll_speed} m/min > 28 m/min baseline)")
+    if cycles > 300:
+        anomalies.append(f"Roll surface cycles exceeded regrind limit ({cycles} passes > 300 passes)")
     if chem.get("Cu", 0.0) > 0.20:
-        anomalies.append(f"Elevated tramp copper ({chem['Cu']} wt% Cu > 0.20 wt%)")
+        anomalies.append(f"Elevated residual copper ({chem['Cu']} wt% Cu > 0.20 wt%)")
     if chem.get("total_oxygen_ppm", 0) > 25:
-        anomalies.append(f"High total oxygen ({chem['total_oxygen_ppm']} ppm > 25 ppm)")
+        anomalies.append(f"High total oxygen in melt ({chem['total_oxygen_ppm']} ppm > 25 ppm)")
 
     return {
         "is_simulated": True,
-        "disclaimer": "Simulated example — not real production data",
-        "batch_id": matched_batch.get("batch_id", "UNKNOWN"),
-        "steel_grade": matched_batch.get("steel_grade", "Standard Steel"),
+        "disclaimer": "Simulated laboratory parameters for academic and training evaluation.",
+        "batch_id": matched_batch.get("batch_id", "LAB-COUPON-00"),
+        "steel_grade": matched_batch.get("steel_grade", "Carbon Steel Coupon"),
         "telemetry": {
-            "Furnace Exit Temp (°C)": furnace_temp,
-            "Finishing Entry Temp (°C)": matched_batch.get("finishing_entry_temp_c", 980),
-            "Roll Speed (mpm)": roll_speed,
+            "Muffle Furnace Temp (°C)": furnace_temp,
+            "Deformation Entry Temp (°C)": matched_batch.get("finishing_entry_temp_c", 970),
+            "Lab Mill Speed (m/min)": roll_speed,
             "Descaling Pressure (bar)": descaling_pres,
-            "Roll Campaign Tonnage (t)": tonnage,
-            "Chemistry (wt%)": chem
+            "Cumulative Lab Cycles (passes)": cycles,
+            "Alloy Composition (wt%)": chem,
         },
         "correlation_mechanism": matched_batch.get(
             "correlation_mechanism",
-            "Nominal process parameters detected; defect likely driven by localized mechanical or surface event."
+            "Nominal laboratory parameters observed; surface feature likely driven by localized mechanical contact.",
         ),
-        "anomalous_parameters": anomalies
+        "anomalous_parameters": anomalies,
     }
 
 
 if __name__ == "__main__":
-    print("Testing process correlation module...")
+    print("Testing college lab correlation module...")
     corr = correlate_process_parameters("rolled-in_scale")
-    print(f"Batch: {corr['batch_id']} | Grade: {corr['steel_grade']}")
-    print(f"Disclaimer: {corr['disclaimer']}")
+    print(f"Coupon: {corr['batch_id']} | Grade: {corr['steel_grade']}")
     print(f"Mechanism: {corr['correlation_mechanism']}")
-    print(f"Flagged Anomalies: {corr['anomalous_parameters']}")
+    print(f"Flagged Deviations: {corr['anomalous_parameters']}")

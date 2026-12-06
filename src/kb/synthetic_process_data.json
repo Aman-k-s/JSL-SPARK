@@ -1,12 +1,12 @@
 [
   {
-    "batch_id": "BATCH-2024-CRZ-01",
-    "steel_grade": "AISI-304-Cu",
+    "batch_id": "LAB-COUPON-CRZ-01",
+    "steel_grade": "AISI 304 (Cu-Doped Lab Specimen)",
     "furnace_exit_temp_c": 1265,
     "finishing_entry_temp_c": 1040,
-    "roll_speed_mpm": 720,
+    "roll_speed_mpm": 18,
     "descaling_pressure_bar": 195,
-    "roll_campaign_tonnage": 1850,
+    "roll_campaign_tonnage": 420,
     "chemistry_wt_pct": {
       "C": 0.05,
       "Mn": 1.45,
@@ -17,16 +17,16 @@
       "total_oxygen_ppm": 14
     },
     "correlated_defect_risk": "crazing",
-    "correlation_mechanism": "High furnace reheat temperature (1265°C) combined with elevated residual copper (0.32 wt% Cu) promotes liquid copper grain boundary penetration (hot shortness). High roll campaign tonnage (1850 t) compounds surface checking via fire-cracked roll wear."
+    "correlation_mechanism": "Elevated muffle furnace soak temperature (1265°C) combined with high residual copper (0.32 wt% Cu) in the test coupon promotes liquid-metal grain-boundary embrittlement (hot shortness). Extended laboratory rolling cycles (420 passes) compound surface checking via thermal fatigue on the work rolls."
   },
   {
-    "batch_id": "BATCH-2024-INC-02",
-    "steel_grade": "Ladle-Killed-Deep-Draw",
+    "batch_id": "LAB-COUPON-INC-02",
+    "steel_grade": "Al-Killed Low-Carbon Coupon",
     "furnace_exit_temp_c": 1210,
     "finishing_entry_temp_c": 980,
-    "roll_speed_mpm": 850,
+    "roll_speed_mpm": 22,
     "descaling_pressure_bar": 200,
-    "roll_campaign_tonnage": 450,
+    "roll_campaign_tonnage": 110,
     "chemistry_wt_pct": {
       "C": 0.03,
       "Mn": 0.28,
@@ -35,16 +35,16 @@
       "total_oxygen_ppm": 38
     },
     "correlated_defect_risk": "inclusion",
-    "correlation_mechanism": "Severe total oxygen excursion (38 ppm) and high soluble aluminum (0.045 wt%) indicate excessive secondary reoxidation and Al2O3 cluster entrapment, generating linear stringer inclusions under rolling elongation."
+    "correlation_mechanism": "Elevated total oxygen content (38 ppm) and soluble aluminum (0.045 wt%) in the induction-melted ingot indicate secondary reoxidation and Al2O3 cluster entrapment, which elongate into linear oxide stringers during multi-pass laboratory rolling."
   },
   {
-    "batch_id": "BATCH-2024-PAT-03",
-    "steel_grade": "AISI-430-Ferritic",
+    "batch_id": "LAB-COUPON-PAT-03",
+    "steel_grade": "AISI 430 Ferritic Coupon",
     "furnace_exit_temp_c": 1190,
     "finishing_entry_temp_c": 960,
-    "roll_speed_mpm": 680,
+    "roll_speed_mpm": 16,
     "descaling_pressure_bar": 190,
-    "roll_campaign_tonnage": 2100,
+    "roll_campaign_tonnage": 480,
     "chemistry_wt_pct": {
       "C": 0.06,
       "Mn": 0.65,
@@ -53,16 +53,16 @@
       "total_oxygen_ppm": 16
     },
     "correlated_defect_risk": "patches",
-    "correlation_mechanism": "High roll campaign tonnage (2100 t) approaching work layer fatigue limit triggered work roll peeling (band shelling) on finishing stand F2, transferring compressed scab-like patches onto the strip surface."
+    "correlation_mechanism": "High cumulative two-high lab mill cycles (480 passes) exceeding the roll regrind interval caused localized roll surface spalling, transferring compressed oxide-patch impressions onto the AISI 430 specimen surface."
   },
   {
-    "batch_id": "BATCH-2024-PIT-04",
-    "steel_grade": "Structural-Medium-Carbon",
+    "batch_id": "LAB-COUPON-PIT-04",
+    "steel_grade": "Medium-Carbon Structural Coupon",
     "furnace_exit_temp_c": 1225,
     "finishing_entry_temp_c": 975,
-    "roll_speed_mpm": 810,
+    "roll_speed_mpm": 20,
     "descaling_pressure_bar": 138,
-    "roll_campaign_tonnage": 1420,
+    "roll_campaign_tonnage": 290,
     "chemistry_wt_pct": {
       "C": 0.18,
       "Mn": 0.85,
@@ -70,16 +70,16 @@
       "total_oxygen_ppm": 19
     },
     "correlated_defect_risk": "pitted_surface",
-    "correlation_mechanism": "Critical descaling header pressure drop (138 bar vs nominal 190+ bar) failed to dislodge secondary scale. High silicon (0.48 wt%) facilitated fayalite root anchoring, producing severe indentations that pickled out as pitted surface cavities."
+    "correlation_mechanism": "Low laboratory descaling spray pressure (138 bar vs. 180+ bar baseline) failed to remove secondary furnace scale. Elevated silicon (0.48 wt%) promoted tenacious fayalite anchoring, leaving surface indentations that etched into pitted cavities during acid pickling."
   },
   {
-    "batch_id": "BATCH-2024-RIS-05",
-    "steel_grade": "Hot-Rolled-Si-Bearing-HSLA",
+    "batch_id": "LAB-COUPON-RIS-05",
+    "steel_grade": "Si-Bearing HSLA Test Alloy",
     "furnace_exit_temp_c": 1280,
     "finishing_entry_temp_c": 1010,
-    "roll_speed_mpm": 760,
+    "roll_speed_mpm": 19,
     "descaling_pressure_bar": 142,
-    "roll_campaign_tonnage": 1200,
+    "roll_campaign_tonnage": 240,
     "chemistry_wt_pct": {
       "C": 0.12,
       "Mn": 1.20,
@@ -88,16 +88,16 @@
       "total_oxygen_ppm": 18
     },
     "correlated_defect_risk": "rolled-in_scale",
-    "correlation_mechanism": "Extended furnace soak at 1280°C combined with high silicon content (0.55 wt% Si) generated tenacious fayalite (Fe2SiO4) eutectic scale layers. Sub-nominal descaling pressure (142 bar) resulted in embedded rolled-in scale streaks."
+    "correlation_mechanism": "Extended muffle furnace soak at 1280°C with high silicon content (0.55 wt% Si) formed adherent fayalite (Fe2SiO4) eutectic scale. Below-baseline descaling spray pressure (142 bar) allowed residual scale to be pressed flush into the specimen during rolling."
   },
   {
-    "batch_id": "BATCH-2024-SCR-06",
-    "steel_grade": "Cold-Rolled-Feedstock-Mild",
+    "batch_id": "LAB-COUPON-SCR-06",
+    "steel_grade": "Low-Carbon Mild Coupon",
     "furnace_exit_temp_c": 1205,
     "finishing_entry_temp_c": 940,
-    "roll_speed_mpm": 1080,
+    "roll_speed_mpm": 34,
     "descaling_pressure_bar": 205,
-    "roll_campaign_tonnage": 650,
+    "roll_campaign_tonnage": 150,
     "chemistry_wt_pct": {
       "C": 0.04,
       "Mn": 0.35,
@@ -105,6 +105,6 @@
       "total_oxygen_ppm": 12
     },
     "correlated_defect_risk": "scratches",
-    "correlation_mechanism": "Excessive strip threading velocity (1080 m/min) caused severe side guide chatter and strip tracking oscillation, pinching strip shoulders against stationary guide aprons and imparting longitudinal scratches."
+    "correlation_mechanism": "High laboratory rolling pass speed (34 m/min) induced entry guide chatter and lateral coupon drift against stationary guide edges, producing directional abrasive scratches along the rolling axis."
   }
 ]

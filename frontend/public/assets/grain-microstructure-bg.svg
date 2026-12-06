@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" fill="none">
+  <!-- Transparent etched polycrystalline grain-boundary + lamellar pearlite SVG texture -->
+  <g stroke="#142024" stroke-opacity="0.22" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="0,0 92,0 118,68 48,108 0,74" />
+    <polygon points="92,0 218,0 236,78 158,124 118,68" />
+    <polygon points="218,0 342,0 326,96 236,78" />
+    <polygon points="342,0 420,0 420,104 326,96" />
+    <polygon points="0,74 48,108 64,198 0,214" />
+    <polygon points="48,108 118,68 158,124 142,210 64,198" />
+    <polygon points="158,124 236,78 326,96 296,192 212,228 142,210" />
+    <polygon points="326,96 420,104 420,216 354,238 296,192" />
+    <polygon points="0,214 64,198 92,292 22,344 0,322" />
+    <polygon points="64,198 142,210 184,308 92,292" />
+    <polygon points="142,210 212,228 256,318 184,308" />
+    <polygon points="212,228 296,192 354,238 332,336 256,318" />
+    <polygon points="354,238 420,216 420,350 332,336" />
+    <polygon points="0,322 22,344 76,420 0,420" />
+    <polygon points="22,344 92,292 184,308 164,420 76,420" />
+    <polygon points="184,308 256,318 282,420 164,420" />
+    <polygon points="256,318 332,336 420,350 420,420 282,420" />
+  </g>
+  <!-- Lamellar pearlite colonies inside selected grains -->
+  <g stroke="#1F686B" stroke-opacity="0.18" stroke-width="0.9">
+    <line x1="128" y1="90" x2="150" y2="112" />
+    <line x1="124" y1="98" x2="146" y2="120" />
+    <line x1="120" y1="106" x2="142" y2="128" />
+    <line x1="230" y1="242" x2="278" y2="220" />
+    <line x1="234" y1="250" x2="284" y2="228" />
+    <line x1="238" y1="258" x2="288" y2="236" />
+    <line x1="242" y1="266" x2="292" y2="244" />
+    <line x1="78" y1="226" x2="126" y2="248" />
+    <line x1="74" y1="234" x2="122" y2="256" />
+    <line x1="70" y1="242" x2="118" y2="264" />
+  </g>
+  <!-- Subtle rolling schematic marker -->
+  <g stroke="#9A522C" stroke-opacity="0.18" stroke-width="1.1">
+    <circle cx="348" cy="148" r="18" />
+    <circle cx="348" cy="190" r="18" />
+    <line x1="312" y1="169" x2="386" y2="169" stroke-dasharray="3 3" />
+  </g>
+</svg>
